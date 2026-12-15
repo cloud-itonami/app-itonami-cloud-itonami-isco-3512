@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3512
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itsupportkioskpractice.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3512")
+  (:iri-base "https://itonami.cloud/ns/it-support-kiosk-practice#")
+
+  (class :it-support-kiosk-practice/SupportTicket
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/ticketId)
+    (:required [:it-support-kiosk-practice/ticketId :it-support-kiosk-practice/title :it-support-kiosk-practice/description :it-support-kiosk-practice/status :it-support-kiosk-practice/priority :it-support-kiosk-practice/resolvedAt :it-support-kiosk-practice/estimatedHours])
+    (:invariant "For every AuditLedgerEntry where governorDecision is 'escalated', humanApproverId must be non-null and decisionAt must be after the proposal")
+    (:meaning "Enforces that no high-risk or safety-critical action executes without an explicit human approval recorded in the audit ledger."))
+
+  (class :it-support-kiosk-practice/DeviceAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/deviceId)
+    (:required [:it-support-kiosk-practice/deviceId :it-support-kiosk-practice/hostname :it-support-kiosk-practice/deviceType :it-support-kiosk-practice/osVersion :it-support-kiosk-practice/lastDiagnosticAt :it-support-kiosk-practice/diagnosticScore :it-support-kiosk-practice/isRemoteAccessible :it-support-kiosk-practice/ticketId :it-support-kiosk-practice/runId :it-support-kiosk-practice/siteId])
+    (:invariant "Actions classified as riskLevel 'high' or 'safety-critical' in GovernorPolicy must never be auto-approved; requiresHumanApproval must always")
+    (:meaning "Defines the boundary between autonomous robot actions and those requiring governor gating."))
+
+  (class :it-support-kiosk-practice/GovernorPolicy
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/policyId)
+    (:required [:it-support-kiosk-practice/policyId :it-support-kiosk-practice/policyName :it-support-kiosk-practice/riskLevel :it-support-kiosk-practice/requiresHumanApproval :it-support-kiosk-practice/autoApprove :it-support-kiosk-practice/effectiveFrom :it-support-kiosk-practice/effectiveUntil])
+    (:invariant "A SupportTicket with status 'resolved' must have a non-null resolvedAt, and resolvedAt must be after createdAt.")
+    (:meaning "Ensures that support tickets follow a valid state machine from creation to closure."))
+
+  (class :it-support-kiosk-practice/DiagnosticRun
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/runId)
+    (:required [:it-support-kiosk-practice/runId :it-support-kiosk-practice/startedAt :it-support-kiosk-practice/completedAt :it-support-kiosk-practice/overallResult :it-support-kiosk-practice/checksPerformed :it-support-kiosk-practice/checksFailed :it-support-kiosk-practice/robotOperatorId])
+    (:invariant "For every DiagnosticRun, checksPerformed must be greater than zero and checksFailed must be less than or equal to checksPerformed.")
+    (:meaning "Guarantees that every diagnostic run fully covers the device it targets."))
+
+  (class :it-support-kiosk-practice/PracticeSite
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/siteId)
+    (:required [:it-support-kiosk-practice/siteId :it-support-kiosk-practice/siteName :it-support-kiosk-practice/address :it-support-kiosk-practice/isActive :it-support-kiosk-practice/robotUnitId :it-support-kiosk-practice/lastInspectionAt :it-support-kiosk-practice/ticketId])
+    (:invariant "For every PracticeSite where isActive is true, robotUnitId must be non-null and unique across all active sites.")
+    (:meaning "Maintains a one-to-one mapping between active practice sites and kiosk robot units."))
+
+  (class :it-support-kiosk-practice/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:it-support-kiosk-practice/DomainGovernedArtifact])
+    (:primary-key :it-support-kiosk-practice/entryId)
+    (:required [:it-support-kiosk-practice/entryId :it-support-kiosk-practice/actionType :it-support-kiosk-practice/proposedBy :it-support-kiosk-practice/governorDecision :it-support-kiosk-practice/decisionAt :it-support-kiosk-practice/humanApproverId :it-support-kiosk-practice/policyId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An immutable record of a governed action, its proposer, and the governor's decision."))
+
+  (relation :it-support-kiosk-practice/ticketAssignedToDevice
+    (:from :it-support-kiosk-practice/SupportTicket)
+    (:to :it-support-kiosk-practice/DeviceAsset)
+    (:foreign-key :it-support-kiosk-practice/ticketId))
+
+  (relation :it-support-kiosk-practice/diagnosticRunForDevice
+    (:from :it-support-kiosk-practice/DiagnosticRun)
+    (:to :it-support-kiosk-practice/DeviceAsset)
+    (:foreign-key :it-support-kiosk-practice/runId))
+
+  (relation :it-support-kiosk-practice/governorPolicyGatesAction
+    (:from :it-support-kiosk-practice/GovernorPolicy)
+    (:to :it-support-kiosk-practice/AuditLedgerEntry)
+    (:foreign-key :it-support-kiosk-practice/policyId))
+
+  (relation :it-support-kiosk-practice/practiceSiteHostsDevice
+    (:from :it-support-kiosk-practice/PracticeSite)
+    (:to :it-support-kiosk-practice/DeviceAsset)
+    (:foreign-key :it-support-kiosk-practice/siteId))
+
+  (relation :it-support-kiosk-practice/ticketOpenedAtSite
+    (:from :it-support-kiosk-practice/SupportTicket)
+    (:to :it-support-kiosk-practice/PracticeSite)
+    (:foreign-key :it-support-kiosk-practice/ticketId))
+
+  (action :it-support-kiosk-practice/open-support-ticket
+    (:target :it-support-kiosk-practice/SupportTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Creates a new support ticket from kiosk robot intake or manual entry, assigning initial status and priority."))
+
+  (action :it-support-kiosk-practice/run-device-diagnostics
+    (:target :it-support-kiosk-practice/DiagnosticRun)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Initiates a full diagnostic routine on a device asset via the kiosk robot, recording results and updating the device health score."))
+
+  (action :it-support-kiosk-practice/approve-governed-action
+    (:target :it-support-kiosk-practice/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a human governor approval for a high-risk or safety-critical action proposed by the actor."))
+
+  (action :it-support-kiosk-practice/register-practice-site
+    (:target :it-support-kiosk-practice/PracticeSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Adds a new physical site to the practice's operational registry and assigns a kiosk robot unit."))
+
+  (action :it-support-kiosk-practice/escalate-ticket-to-governor
+    (:target :it-support-kiosk-practice/SupportTicket)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Flags a support ticket for governor review when the proposed resolution involves credential resets or access-permission changes."))
+
+)
