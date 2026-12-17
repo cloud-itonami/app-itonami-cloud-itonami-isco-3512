@@ -1,22 +1,16 @@
-export {
-  approveGovernedAction,
-  escalateTicketToGovernor,
-  openSupportTicket,
-  registerPracticeSite,
-  runDeviceDiagnostics,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  AuditLedgerEntry,
-  DeviceAsset,
-  DiagnosticRun,
-  GovernorPolicy,
-  PracticeSite,
-  SupportTicket,
+  RepositoryAnchor,
+  Isco3512ConceptNode,
+  Isco3512CrosswalkEdge,
+  Isco3512Receipt,
+  Isco3512SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';

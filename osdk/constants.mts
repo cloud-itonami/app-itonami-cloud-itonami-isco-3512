@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3512" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-351-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.itsupportkioskpractice" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3512" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3512" as const;
-export const ONTOLOGY_DISPLAY_NAME = "IT Support Kiosk Practice Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Governed ontology for an independent IT support technician practice where a kiosk robot performs device diagnostics and ticket intake under an IT Support Governor that gates high-risk actions." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/it-support-kiosk-practice-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3512 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3512: cloud-itonami-isco-3512" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3512ToRepositoryAnchor",
+    "fromObject": "Isco3512SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3512ToCanonicalParent",
+    "fromObject": "Isco3512SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3512-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SupportTicket": "ticketId",
-  "DeviceAsset": "deviceId",
-  "GovernorPolicy": "policyId",
-  "DiagnosticRun": "runId",
-  "PracticeSite": "siteId",
-  "AuditLedgerEntry": "entryId"
+  "Isco3512SchemeEntry": "schemeEntryId",
+  "Isco3512ConceptNode": "conceptNodeId",
+  "Isco3512CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3512Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "open-support-ticket": {
-    "objectType": "SupportTicket",
-    "primaryKey": "ticketId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3512SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "run-device-diagnostics": {
-    "objectType": "DiagnosticRun",
-    "primaryKey": "runId"
+  "register-concept-node": {
+    "objectType": "Isco3512ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "approve-governed-action": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
-  },
-  "register-practice-site": {
-    "objectType": "PracticeSite",
-    "primaryKey": "siteId"
-  },
-  "escalate-ticket-to-governor": {
-    "objectType": "SupportTicket",
-    "primaryKey": "ticketId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3512CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;

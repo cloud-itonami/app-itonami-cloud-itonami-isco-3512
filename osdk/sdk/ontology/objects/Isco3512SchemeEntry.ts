@@ -1,9 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SupportTicket } from './SupportTicket.js';
-import type { DiagnosticRun } from './DiagnosticRun.js';
-import type { PracticeSite } from './PracticeSite.js';
+import type { Isco3512ConceptNode } from './Isco3512ConceptNode.js';
+import type { Isco3512Receipt } from './Isco3512Receipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,56 +18,55 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DeviceAsset {
+export namespace Isco3512SchemeEntry {
   export type PropertyKeys =
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
-    | 'deviceId'
-    | 'deviceType'
-    | 'diagnosticScore'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hostname'
-    | 'isRemoteAccessible'
-    | 'lastDiagnosticAt'
-    | 'osVersion'
-    | 'runId'
-    | 'siteId'
-    | 'ticketId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly diagnosticRuns: $SingleLinkAccessor<DiagnosticRun>;
-    readonly hostingSites: $SingleLinkAccessor<PracticeSite>;
-    readonly relatedTickets: $SingleLinkAccessor<SupportTicket>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Isco3512ConceptNode.ObjectSet;
+    readonly persistenceReceipts: Isco3512Receipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
+     *   display name: 'CanonicalParentScheme'
+     */
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeviceId'
-     */
-    readonly deviceId: $PropType['string'];
-    /**
-     *   property status: active
-     *
-     *   display name: 'DeviceType'
-     */
-    readonly deviceType: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DiagnosticScore'
-     */
-    readonly diagnosticScore: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
@@ -88,45 +88,33 @@ export namespace DeviceAsset {
     /**
      *   property status: active
      *
-     *   display name: 'Hostname'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly hostname: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'IsRemoteAccessible'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly isRemoteAccessible: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastDiagnosticAt'
+     *   display name: 'RevisionLabel'
      */
-    readonly lastDiagnosticAt: $PropType['timestamp'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'OsVersion'
+     *   display name: 'SchemeCode'
      */
-    readonly osVersion: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly runId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'SiteId'
-     */
-    readonly siteId: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'TicketId'
-     */
-    readonly ticketId: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -142,35 +130,35 @@ export namespace DeviceAsset {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DeviceAsset, DeviceAsset.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3512SchemeEntry, Isco3512SchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeviceAsset.Props = keyof DeviceAsset.Props,
-  > = $Osdk.Instance<DeviceAsset, OPTIONS, K>;
+    K extends keyof Isco3512SchemeEntry.Props = keyof Isco3512SchemeEntry.Props,
+  > = $Osdk.Instance<Isco3512SchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DeviceAsset.Props = keyof DeviceAsset.Props,
+    K extends keyof Isco3512SchemeEntry.Props = keyof Isco3512SchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DeviceAsset extends $ObjectTypeDefinition {
+export interface Isco3512SchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DeviceAsset';
-  primaryKeyApiName: 'deviceId';
+  apiName: 'Isco3512SchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DeviceAsset.ObjectSet;
-    props: DeviceAsset.Props;
-    linksType: DeviceAsset.Links;
-    strictProps: DeviceAsset.StrictProps;
-    requiredProps: 'deviceId';
-    apiName: 'DeviceAsset';
-    description: "A physical computing device (laptop, server, kiosk terminal) registered in the practice's asset ledger.";
-    displayName: 'Device Asset';
+    objectSet: Isco3512SchemeEntry.ObjectSet;
+    props: Isco3512SchemeEntry.Props;
+    linksType: Isco3512SchemeEntry.Links;
+    strictProps: Isco3512SchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Isco3512SchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISCO-3512).';
+    displayName: 'ISCO-3512 Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -178,44 +166,45 @@ export interface DeviceAsset extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      diagnosticRuns: $ObjectMetadata.Link<DiagnosticRun, false>;
-      hostingSites: $ObjectMetadata.Link<PracticeSite, false>;
-      relatedTickets: $ObjectMetadata.Link<SupportTicket, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Isco3512ConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Isco3512Receipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'deviceId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalParentScheme'
+       */
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeviceId'
-       */
-      deviceId: $PropertyDef<'string', 'non-nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DeviceType'
-       */
-      deviceType: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DiagnosticScore'
-       */
-      diagnosticScore: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -237,45 +226,33 @@ export interface DeviceAsset extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Hostname'
+       *   display name: 'OntologyVerificationState'
        */
-      hostname: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'IsRemoteAccessible'
+       *   display name: 'RepositoryAnchorId'
        */
-      isRemoteAccessible: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastDiagnosticAt'
+       *   display name: 'RevisionLabel'
        */
-      lastDiagnosticAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'OsVersion'
+       *   display name: 'SchemeCode'
        */
-      osVersion: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'SchemeEntryId'
        */
-      runId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'SiteId'
-       */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'TicketId'
-       */
-      ticketId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -289,21 +266,21 @@ export interface DeviceAsset extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DeviceAsset';
+    rid: 'ri.Isco3512SchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'deviceId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DeviceAsset = {
+export const Isco3512SchemeEntry = {
   type: 'object',
-  apiName: 'DeviceAsset',
+  apiName: 'Isco3512SchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'deviceId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DeviceAsset',
+    rid: 'ri.Isco3512SchemeEntry',
   },
-} satisfies DeviceAsset & { internalDoNotUseMetadata: { rid: string } } as DeviceAsset;
+} satisfies Isco3512SchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Isco3512SchemeEntry;
