@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { AuditLedgerEntry } from './AuditLedgerEntry.js';
+import type { Isco3512ConceptNode } from './Isco3512ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,33 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorPolicy {
+export namespace Isco3512CrosswalkEdge {
   export type PropertyKeys =
-    | 'autoApprove'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'effectiveFrom'
-    | 'effectiveUntil'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'policyId'
-    | 'policyName'
-    | 'requiresHumanApproval'
-    | 'riskLevel'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly auditLedgerEntries: AuditLedgerEntry.ObjectSet;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3512ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AutoApprove'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly autoApprove: $PropType['boolean'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -51,15 +58,9 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'EffectiveFrom'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly effectiveFrom: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'EffectiveUntil'
-     */
-    readonly effectiveUntil: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace GovernorPolicy {
     /**
      *   property status: active
      *
-     *   display name: 'PolicyId'
+     *   display name: 'MappingRelation'
      */
-    readonly policyId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PolicyName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly policyName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RequiresHumanApproval'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly requiresHumanApproval: $PropType['boolean'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RiskLevel'
+     *   display name: 'TargetConceptCode'
      */
-    readonly riskLevel: $PropType['string'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernorPolicy {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorPolicy, GovernorPolicy.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3512CrosswalkEdge, Isco3512CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorPolicy.Props = keyof GovernorPolicy.Props,
-  > = $Osdk.Instance<GovernorPolicy, OPTIONS, K>;
+    K extends keyof Isco3512CrosswalkEdge.Props = keyof Isco3512CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3512CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorPolicy.Props = keyof GovernorPolicy.Props,
+    K extends keyof Isco3512CrosswalkEdge.Props = keyof Isco3512CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorPolicy extends $ObjectTypeDefinition {
+export interface Isco3512CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorPolicy';
-  primaryKeyApiName: 'policyId';
+  apiName: 'Isco3512CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorPolicy.ObjectSet;
-    props: GovernorPolicy.Props;
-    linksType: GovernorPolicy.Links;
-    strictProps: GovernorPolicy.StrictProps;
-    requiredProps: 'policyId';
-    apiName: 'GovernorPolicy';
-    description: 'A rule set defined by the IT Support Governor that gates or approves proposed actions before execution.';
-    displayName: 'Governor Policy';
+    objectSet: Isco3512CrosswalkEdge.ObjectSet;
+    props: Isco3512CrosswalkEdge.Props;
+    linksType: Isco3512CrosswalkEdge.Links;
+    strictProps: Isco3512CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3512CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3512 concepts to external registries.';
+    displayName: 'ISCO-3512 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,24 +160,30 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      auditLedgerEntries: $ObjectMetadata.Link<AuditLedgerEntry, true>;
+      sourceConcept: $ObjectMetadata.Link<Isco3512ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'policyId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AutoApprove'
+       *   display name: 'CanonicalTargetId'
        */
-      autoApprove: $PropertyDef<'boolean', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -180,15 +193,9 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EffectiveFrom'
+       *   display name: 'CrosswalkEdgeId'
        */
-      effectiveFrom: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'EffectiveUntil'
-       */
-      effectiveUntil: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'PolicyId'
+       *   display name: 'MappingRelation'
        */
-      policyId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PolicyName'
+       *   display name: 'OntologyVerificationState'
        */
-      policyName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RequiresHumanApproval'
+       *   display name: 'RepositoryAnchorId'
        */
-      requiresHumanApproval: $PropertyDef<'boolean', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RiskLevel'
+       *   display name: 'TargetConceptCode'
        */
-      riskLevel: $PropertyDef<'string', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernorPolicy extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorPolicy';
+    rid: 'ri.Isco3512CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'policyId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorPolicy = {
+export const Isco3512CrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorPolicy',
+  apiName: 'Isco3512CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'policyId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorPolicy',
+    rid: 'ri.Isco3512CrosswalkEdge',
   },
-} satisfies GovernorPolicy & { internalDoNotUseMetadata: { rid: string } } as GovernorPolicy;
+} satisfies Isco3512CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3512CrosswalkEdge;

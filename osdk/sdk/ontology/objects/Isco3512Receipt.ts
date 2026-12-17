@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeviceAsset } from './DeviceAsset.js';
-import type { SupportTicket } from './SupportTicket.js';
+import type { Isco3512SchemeEntry } from './Isco3512SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,34 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace PracticeSite {
+export namespace Isco3512Receipt {
   export type PropertyKeys =
-    | 'address'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isActive'
-    | 'lastInspectionAt'
-    | 'robotUnitId'
-    | 'siteId'
-    | 'siteName'
-    | 'ticketId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly deviceAssets: DeviceAsset.ObjectSet;
-    readonly relatedTickets: $SingleLinkAccessor<SupportTicket>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'Address'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly address: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -71,39 +70,39 @@ export namespace PracticeSite {
     /**
      *   property status: active
      *
-     *   display name: 'IsActive'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isActive: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastInspectionAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastInspectionAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotUnitId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotUnitId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RootCid'
      */
-    readonly siteId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteName'
+     *   display name: 'SchemeEntryId'
      */
-    readonly siteName: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TicketId'
+     *   display name: 'StorageBackend'
      */
-    readonly ticketId: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace PracticeSite {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<PracticeSite, PracticeSite.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3512Receipt, Isco3512Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeSite.Props = keyof PracticeSite.Props,
-  > = $Osdk.Instance<PracticeSite, OPTIONS, K>;
+    K extends keyof Isco3512Receipt.Props = keyof Isco3512Receipt.Props,
+  > = $Osdk.Instance<Isco3512Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof PracticeSite.Props = keyof PracticeSite.Props,
+    K extends keyof Isco3512Receipt.Props = keyof Isco3512Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface PracticeSite extends $ObjectTypeDefinition {
+export interface Isco3512Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'PracticeSite';
-  primaryKeyApiName: 'siteId';
+  apiName: 'Isco3512Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: PracticeSite.ObjectSet;
-    props: PracticeSite.Props;
-    linksType: PracticeSite.Links;
-    strictProps: PracticeSite.StrictProps;
-    requiredProps: 'siteId';
-    apiName: 'PracticeSite';
-    description: 'A physical location where the kiosk robot is deployed to perform support work.';
-    displayName: 'Practice Site';
+    objectSet: Isco3512Receipt.ObjectSet;
+    props: Isco3512Receipt.Props;
+    linksType: Isco3512Receipt.Links;
+    strictProps: Isco3512Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3512Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3512.';
+    displayName: 'ISCO-3512 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,25 +160,24 @@ export interface PracticeSite extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deviceAssets: $ObjectMetadata.Link<DeviceAsset, true>;
-      relatedTickets: $ObjectMetadata.Link<SupportTicket, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'siteId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'Address'
+       *   display name: 'CanonicalTargetId'
        */
-      address: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -201,39 +205,39 @@ export interface PracticeSite extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsActive'
+       *   display name: 'OntologyVerificationState'
        */
-      isActive: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastInspectionAt'
+       *   display name: 'ReceiptId'
        */
-      lastInspectionAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotUnitId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotUnitId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RootCid'
        */
-      siteId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteName'
+       *   display name: 'SchemeEntryId'
        */
-      siteName: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TicketId'
+       *   display name: 'StorageBackend'
        */
-      ticketId: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface PracticeSite extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.PracticeSite';
+    rid: 'ri.Isco3512Receipt';
     status: 'ACTIVE';
-    titleProperty: 'siteId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const PracticeSite = {
+export const Isco3512Receipt = {
   type: 'object',
-  apiName: 'PracticeSite',
+  apiName: 'Isco3512Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'siteId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.PracticeSite',
+    rid: 'ri.Isco3512Receipt',
   },
-} satisfies PracticeSite & { internalDoNotUseMetadata: { rid: string } } as PracticeSite;
+} satisfies Isco3512Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3512Receipt;

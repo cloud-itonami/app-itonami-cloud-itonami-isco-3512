@@ -1,7 +1,8 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { DeviceAsset } from './DeviceAsset.js';
+import type { Isco3512SchemeEntry } from './Isco3512SchemeEntry.js';
+import type { Isco3512CrosswalkEdge } from './Isco3512CrosswalkEdge.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,45 +16,54 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace DiagnosticRun {
+export namespace Isco3512ConceptNode {
   export type PropertyKeys =
-    | 'checksFailed'
-    | 'checksPerformed'
-    | 'completedAt'
+    | 'canonicalLabel'
+    | 'canonicalTargetId'
+    | 'classificationCode'
+    | 'conceptNodeId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'overallResult'
-    | 'robotOperatorId'
-    | 'runId'
-    | 'startedAt'
+    | 'hierarchyDepth'
+    | 'ontologyVerificationState'
+    | 'parentConceptCode'
+    | 'repositoryAnchorId'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly deviceAssets: DeviceAsset.ObjectSet;
+    readonly crosswalkEdges: Isco3512CrosswalkEdge.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3512SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ChecksFailed'
+     *   display name: 'CanonicalLabel'
      */
-    readonly checksFailed: $PropType['integer'] | undefined;
+    readonly canonicalLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ChecksPerformed'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly checksPerformed: $PropType['integer'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'ClassificationCode'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly classificationCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'ConceptNodeId'
+     */
+    readonly conceptNodeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +91,33 @@ export namespace DiagnosticRun {
     /**
      *   property status: active
      *
-     *   display name: 'OverallResult'
+     *   display name: 'HierarchyDepth'
      */
-    readonly overallResult: $PropType['string'] | undefined;
+    readonly hierarchyDepth: $PropType['integer'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RobotOperatorId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly robotOperatorId: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RunId'
+     *   display name: 'ParentConceptCode'
      */
-    readonly runId: $PropType['string'];
+    readonly parentConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +133,35 @@ export namespace DiagnosticRun {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<DiagnosticRun, DiagnosticRun.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3512ConceptNode, Isco3512ConceptNode.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DiagnosticRun.Props = keyof DiagnosticRun.Props,
-  > = $Osdk.Instance<DiagnosticRun, OPTIONS, K>;
+    K extends keyof Isco3512ConceptNode.Props = keyof Isco3512ConceptNode.Props,
+  > = $Osdk.Instance<Isco3512ConceptNode, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof DiagnosticRun.Props = keyof DiagnosticRun.Props,
+    K extends keyof Isco3512ConceptNode.Props = keyof Isco3512ConceptNode.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface DiagnosticRun extends $ObjectTypeDefinition {
+export interface Isco3512ConceptNode extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'DiagnosticRun';
-  primaryKeyApiName: 'runId';
+  apiName: 'Isco3512ConceptNode';
+  primaryKeyApiName: 'conceptNodeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: DiagnosticRun.ObjectSet;
-    props: DiagnosticRun.Props;
-    linksType: DiagnosticRun.Links;
-    strictProps: DiagnosticRun.StrictProps;
-    requiredProps: 'runId';
-    apiName: 'DiagnosticRun';
-    description: "A single execution of the kiosk robot's diagnostic routine against a device asset.";
-    displayName: 'Diagnostic Run';
+    objectSet: Isco3512ConceptNode.ObjectSet;
+    props: Isco3512ConceptNode.Props;
+    linksType: Isco3512ConceptNode.Links;
+    strictProps: Isco3512ConceptNode.StrictProps;
+    requiredProps: 'conceptNodeId';
+    apiName: 'Isco3512ConceptNode';
+    description: 'Deterministic classification node implementing oac.ShokugyoGyoseiBunrui.';
+    displayName: 'ISCO-3512 Concept Node';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,36 +169,43 @@ export interface DiagnosticRun extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      deviceAssets: $ObjectMetadata.Link<DeviceAsset, true>;
+      crosswalkEdges: $ObjectMetadata.Link<Isco3512CrosswalkEdge, true>;
+      schemeEntry: $ObjectMetadata.Link<Isco3512SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'runId';
+    primaryKeyApiName: 'conceptNodeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ChecksFailed'
+       *   display name: 'CanonicalLabel'
        */
-      checksFailed: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ChecksPerformed'
+       *   display name: 'CanonicalTargetId'
        */
-      checksPerformed: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'ClassificationCode'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      classificationCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'ConceptNodeId'
+       */
+      conceptNodeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +233,33 @@ export interface DiagnosticRun extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'OverallResult'
+       *   display name: 'HierarchyDepth'
        */
-      overallResult: $PropertyDef<'string', 'nullable', 'single'>;
+      hierarchyDepth: $PropertyDef<'integer', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotOperatorId'
+       *   display name: 'OntologyVerificationState'
        */
-      robotOperatorId: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RunId'
+       *   display name: 'ParentConceptCode'
        */
-      runId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      parentConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'RepositoryAnchorId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +273,21 @@ export interface DiagnosticRun extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.DiagnosticRun';
+    rid: 'ri.Isco3512ConceptNode';
     status: 'ACTIVE';
-    titleProperty: 'runId';
+    titleProperty: 'conceptNodeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const DiagnosticRun = {
+export const Isco3512ConceptNode = {
   type: 'object',
-  apiName: 'DiagnosticRun',
+  apiName: 'Isco3512ConceptNode',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'runId',
+  primaryKeyApiName: 'conceptNodeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.DiagnosticRun',
+    rid: 'ri.Isco3512ConceptNode',
   },
-} satisfies DiagnosticRun & { internalDoNotUseMetadata: { rid: string } } as DiagnosticRun;
+} satisfies Isco3512ConceptNode & { internalDoNotUseMetadata: { rid: string } } as Isco3512ConceptNode;
